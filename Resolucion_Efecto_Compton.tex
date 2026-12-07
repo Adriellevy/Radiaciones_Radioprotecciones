@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{siunitx}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=green!60!black,
+    urlcolor=blue!70!black
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textbf{Resolución: Efecto Compton en Detector}}
+\lhead{Física Nuclear y de las Radiaciones}
+\cfoot{\thepage}
+
+\title{\vspace{-1cm}\Large\textbf{RESOLUCIÓN DE CONSIGNAS: EFECTO COMPTON EN CRISTAL DE CENTELLEO}\\[0.2cm]
+\large Cálculos Numéricos, Respuestas Directas y Gráficas}
+\author{\textbf{Adriel Levy} \\ Carrera: Ingeniería Biomédica \\ Universidad Favaloro}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{tcolorbox}[colback=gray!10!white,colframe=gray!70!black,title=\textbf{Datos y Condiciones Iniciales del Problema}]
+\begin{itemize}
+    \item \textbf{Energías incidentes:} $E_\gamma \in \{\SI{140}{\kilo\electronvolt},\ \SI{511}{\kilo\electronvolt},\ \SI{662}{\kilo\electronvolt},\ \SI{1000}{\kilo\electronvolt}\ (\SI{1}{\mega\electronvolt})\}$.
+    \item \textbf{Energía del electrón en reposo:} $E_0 = m_e c^2 = \SI{511}{\kilo\electronvolt}$.
+    \item \textbf{Condición de interacción:} Únicamente colisiones Compton con escape del fotón dispersado del cristal.
+    \item \textit{Nota:} El desarrollo y despeje analítico completo de las ecuaciones se encuentra detallado en el documento adjunto \texttt{Despejes\_Efecto\_Compton.tex} / \texttt{.md}.
+\end{itemize}
+\end{tcolorbox}
+
+\section*{Consigna a) Energía del fotón dispersado $E_{\gamma'}(\theta)$}
+
+La energía del fotón dispersado en función del ángulo de dispersión $\theta$ está dada por:
+\begin{equation}
+E_{\gamma'}(\theta) = \frac{E_\gamma}{1 + \dfrac{E_\gamma}{E_0}(1 - \cos\theta)} = \frac{E_\gamma}{1 + \alpha(1 - \cos\theta)} \quad \text{con } \alpha = \frac{E_\gamma}{E_0}
+\end{equation}
+
+\begin{table}[h!]
+\centering
+\caption{Energía del fotón dispersado $E_{\gamma'}(\theta)$ (en $\SI{}{\kilo\electronvolt}$) para ángulos representativos.}
+\vspace{0.2cm}
+\begin{tabular}{ccccccc}
+\toprule
+\textbf{Ángulo $\theta$} & $\cos\theta$ & $1 - \cos\theta$ & $\mathbf{140\,\text{keV}}$ & $\mathbf{511\,\text{keV}}$ & $\mathbf{662\,\text{keV}}$ & $\mathbf{1000\,\text{keV}}$ \\
+\midrule
+$0^\circ$   & $1.0000$  & $0.0000$ & $140.00$ & $511.00$ & $662.00$ & $1000.00$ \\
+$30^\circ$  & $0.8660$  & $0.1340$ & $135.04$ & $450.63$ & $564.09$ & $792.28$  \\
+$45^\circ$  & $0.7071$  & $0.2929$ & $129.60$ & $395.24$ & $479.90$ & $635.66$  \\
+$60^\circ$  & $0.5000$  & $0.5000$ & $123.13$ & $340.67$ & $401.76$ & $505.44$  \\
+$90^\circ$  & $0.0000$  & $1.0000$ & $109.89$ & $255.50$ & $288.39$ & $338.19$  \\
+$120^\circ$ & $-0.5000$ & $1.5000$ & $99.22$  & $204.40$ & $224.92$ & $254.10$  \\
+$135^\circ$ & $-0.7071$ & $1.7071$ & $95.39$  & $188.76$ & $206.13$ & $230.38$  \\
+$180^\circ$ & $-1.0000$ & $2.0000$ & $\mathbf{90.44}$ & $\mathbf{170.33}$ & $\mathbf{184.35}$ & $\mathbf{203.50}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.85\textwidth]{grafico_a_fotones.png}
+\caption{Consigna a): Energía del fotón dispersado $E_{\gamma'}$ en función del ángulo $\theta$.}
+\end{figure}
+
+\newpage
+\section*{Consigna b) Energía cinética del electrón dispersado $E_e(\theta)$}
+
+La energía cinética absorbida por el electrón de retroceso en el cristal es:
+\begin{equation}
+E_e(\theta) = E_\gamma - E_{\gamma'}(\theta) = \frac{E_\gamma^2 (1 - \cos\theta)}{E_0 + E_\gamma(1 - \cos\theta)} = E_\gamma \left[\frac{\alpha(1 - \cos\theta)}{1 + \alpha(1 - \cos\theta)}\right]
+\end{equation}
+
+\begin{table}[h!]
+\centering
+\caption{Energía cinética del electrón dispersado $E_e(\theta)$ (en $\SI{}{\kilo\electronvolt}$) para ángulos representativos.}
+\vspace{0.2cm}
+\begin{tabular}{ccccccc}
+\toprule
+\textbf{Ángulo $\theta$} & $\cos\theta$ & $1 - \cos\theta$ & $\mathbf{140\,\text{keV}}$ & $\mathbf{511\,\text{keV}}$ & $\mathbf{662\,\text{keV}}$ & $\mathbf{1000\,\text{keV}}$ \\
+\midrule
+$0^\circ$   & $1.0000$  & $0.0000$ & $0.00$   & $0.00$   & $0.00$   & $0.00$   \\
+$30^\circ$  & $0.8660$  & $0.1340$ & $4.96$   & $60.37$  & $97.91$  & $207.72$ \\
+$45^\circ$  & $0.7071$  & $0.2929$ & $10.40$  & $115.76$ & $182.10$ & $364.34$ \\
+$60^\circ$  & $0.5000$  & $0.5000$ & $16.87$  & $170.33$ & $260.24$ & $494.56$ \\
+$90^\circ$  & $0.0000$  & $1.0000$ & $30.11$  & $255.50$ & $373.61$ & $661.81$ \\
+$120^\circ$ & $-0.5000$ & $1.5000$ & $40.78$  & $306.60$ & $437.08$ & $745.90$ \\
+$135^\circ$ & $-0.7071$ & $1.7071$ & $44.61$  & $322.24$ & $455.87$ & $769.62$ \\
+$180^\circ$ & $-1.0000$ & $2.0000$ & $\mathbf{49.56}$ & $\mathbf{340.67}$ & $\mathbf{477.65}$ & $\mathbf{796.50}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.85\textwidth]{grafico_b_electrones.png}
+\caption{Consigna b): Energía cinética del electrón dispersado $E_e$ en función del ángulo $\theta$.}
+\end{figure}
+
+\newpage
+\section*{Consigna c) Energías en Retrodispersión ($\theta = 180^\circ$)}
+
+Para retrodispersión ($\theta = 180^\circ$), $\cos(180^\circ) = -1 \implies 1 - \cos(180^\circ) = 2$:
+\begin{equation}
+E_{\gamma'}(180^\circ) = \frac{E_\gamma}{1 + \dfrac{2 E_\gamma}{E_0}} = \frac{E_\gamma}{1 + 2\alpha}, \qquad E_e(180^\circ) = \frac{2 E_\gamma^2}{E_0 + 2 E_\gamma} = E_\gamma \left[\frac{2\alpha}{1 + 2\alpha}\right]
+\end{equation}
+
+\textbf{Cálculos numéricos para cada energía incidente ($E_0 = \SI{511}{\kilo\electronvolt}$):}
+\begin{enumerate}
+    \item \textbf{Para $E_\gamma = \SI{140}{\kilo\electronvolt}$:}
+    \begin{itemize}
+        \item $\alpha = \frac{140}{511} \approx 0.2740 \implies 1 + 2\alpha = 1.5479$
+        \item Fotón dispersado: $E_{\gamma'}(180^\circ) = \frac{140}{1.5479} = \mathbf{90.44\,\text{keV}}$
+        \item Electrón dispersado: $E_e(180^\circ) = 140 - 90.44 = \mathbf{49.56\,\text{keV}}$
+    \end{itemize}
+
+    \item \textbf{Para $E_\gamma = \SI{511}{\kilo\electronvolt}$:}
+    \begin{itemize}
+        \item $\alpha = \frac{511}{511} = 1.0000 \implies 1 + 2\alpha = 3.0000$
+        \item Fotón dispersado: $E_{\gamma'}(180^\circ) = \frac{511}{3} = \mathbf{170.33\,\text{keV}}$
+        \item Electrón dispersado: $E_e(180^\circ) = 511 - 170.33 = \mathbf{340.67\,\text{keV}}$
+    \end{itemize}
+
+    \item \textbf{Para $E_\gamma = \SI{662}{\kilo\electronvolt}$:}
+    \begin{itemize}
+        \item $\alpha = \frac{662}{511} \approx 1.2955 \implies 1 + 2\alpha = 3.5910$
+        \item Fotón dispersado: $E_{\gamma'}(180^\circ) = \frac{662}{3.5910} = \mathbf{184.35\,\text{keV}}$
+        \item Electrón dispersado: $E_e(180^\circ) = 662 - 184.35 = \mathbf{477.65\,\text{keV}}$
+    \end{itemize}
+
+    \item \textbf{Para $E_\gamma = \SI{1000}{\kilo\electronvolt}$ ($\SI{1}{\mega\electronvolt}$):}
+    \begin{itemize}
+        \item $\alpha = \frac{1000}{511} \approx 1.9569 \implies 1 + 2\alpha = 4.9139$
+        \item Fotón dispersado: $E_{\gamma'}(180^\circ) = \frac{1000}{4.9139} = \mathbf{203.50\,\text{keV}} = \mathbf{0.2035\,\text{MeV}}$
+        \item Electrón dispersado: $E_e(180^\circ) = 1000 - 203.50 = \mathbf{796.50\,\text{keV}} = \mathbf{0.7965\,\text{MeV}}$
+    \end{itemize}
+\end{enumerate}
+
+\section*{Consigna d) Ángulo de Mínima Energía del Fotón y Máxima del Electrón}
+
+\begin{tcolorbox}[colback=yellow!10!white,colframe=orange!80!black,title=\textbf{Respuesta Directa Consigna d)}]
+El fotón dispersado tiene \textbf{mínima energía} y el electrón dispersado tiene \textbf{máxima energía cinética} para el ángulo único de:
+\begin{equation*}
+\mathbf{\theta = 180^\circ \quad (\pi\,\text{rad}) \quad \text{--- Caso de Retrodispersión}}
+\end{equation*}
+\end{tcolorbox}
+\textbf{Justificación física:} Corresponde a una colisión frontal elástica (\textit{head-on collision}) en la que el fotón rebota exactamente en sentido opuesto a su incidencia ($\Delta \vec{p}$ máximo), transfiriendo el máximo momento lineal y la máxima energía cinética posible al electrón.
+
+\newpage
+\section*{Consigna e) Continuo Compton y Borde Compton}
+
+Dado que el fotón dispersado escapa del cristal, la única energía depositada y detectada es la energía cinética del electrón $E_e(\theta)$. Como $\theta$ varía continuamente entre $0^\circ$ y $180^\circ$, la energía depositada cubre el intervalo $[0, E_e(180^\circ)]$ denominado \textbf{Continuo Compton}. La energía cinética máxima alcanzable $E_e(180^\circ)$ constituye el corte abrupto en el espectro denominado \textbf{Borde Compton} ($E_C$).
+
+\begin{table}[h!]
+\centering
+\caption{Extensión del Continuo Compton y Ubicación del Borde Compton para cada energía.}
+\vspace{0.2cm}
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Energía Incidente $E_\gamma$} & \textbf{Continuo Compton} & \textbf{Borde Compton ($E_C$)} & \textbf{Fotón que Escapa} \\
+\midrule
+$\SI{140}{\kilo\electronvolt}$  & $[0.00 \,,\, 49.56]\,\text{keV}$   & $\mathbf{49.56\,\text{keV}}$  & $90.44\,\text{keV}$ \\
+$\SI{511}{\kilo\electronvolt}$  & $[0.00 \,,\, 340.67]\,\text{keV}$  & $\mathbf{340.67\,\text{keV}}$ & $170.33\,\text{keV}$ \\
+$\SI{662}{\kilo\electronvolt}$  & $[0.00 \,,\, 477.65]\,\text{keV}$  & $\mathbf{477.65\,\text{keV}}$ & $184.35\,\text{keV}$ \\
+$\SI{1000}{\kilo\electronvolt}$ & $[0.00 \,,\, 796.50]\,\text{keV}$  & $\mathbf{796.50\,\text{keV}}$ & $203.50\,\text{keV}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.88\textwidth]{grafico_e_espectros_continuo.png}
+\caption{Consigna e): Representación esquemática del Continuo Compton (área coloreada) y el Borde Compton ($E_C$, línea discontinua) en el espectro del cristal.}
+\end{figure}
+
+\end{document}

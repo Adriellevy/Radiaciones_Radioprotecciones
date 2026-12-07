@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+\usepackage{siunitx}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=green!60!black,
+    urlcolor=blue!70!black
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textbf{Deducciones y Despejes: Efecto Compton}}
+\lhead{Física Nuclear y de las Radiaciones}
+\cfoot{\thepage}
+
+\title{\vspace{-1cm}\Large\textbf{DEDUCCIÓN MATEMÁTICA Y DESPEJES PASO A PASO}\\[0.3cm]
+\large Demostración Relativista del Efecto Compton, Cálculo de Extremos y Fórmulas Utilizadas}
+\author{\textbf{Adriel Levy} \\ Carrera: Ingeniería Biomédica \\ Universidad Favaloro}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+En este documento se presenta de manera aislada y detallada todo el desarrollo algebraico y relativista correspondiente al Efecto Compton. Se parte de los primeros principios fundamentales de la física (conservación de la energía y conservación del momento lineal relativista), mostrando cada una de las operaciones algebraicas intermedias hasta llegar a las expresiones funcionales de la energía del fotón dispersado $E_{\gamma'}(\theta)$ y la energía cinética del electrón de retroceso $E_e(\theta)$. Adicionalmente, se incluye la demostración rigurosa de los extremos mediante derivadas y se concluye con un cuadro sinóptico de todas las fórmulas operativas utilizadas en la resolución de los problemas.
+\end{abstract}
+
+\vspace{0.3cm}
+\hrule
+\vspace{0.5cm}
+
+\section{Definición de Variables y Sistema de Referencia}
+
+Consideramos la colisión elástica en dos dimensiones entre un fotón gamma y un electrón atómico libre en reposo:
+\begin{itemize}
+    \item $E_\gamma = h\nu$: Energía del fotón incidente.
+    \item $\vec{p}_\gamma$: Vector momento del fotón incidente, con módulo $p_\gamma = \dfrac{E_\gamma}{c}$.
+    \item $E_0 = m_e c^2 \approx \SI{511}{\kilo\electronvolt}$: Energía en reposo del electrón ($m_e$ masa en reposo del electrón, $c$ velocidad de la luz).
+    \item $\vec{p}_e = \vec{0}$: Momento inicial del electrón en reposo.
+    \item $E_{\gamma'} = h\nu'$: Energía del fotón dispersado.
+    \item $\vec{p}_{\gamma'}$: Vector momento del fotón dispersado, con módulo $p_{\gamma'} = \dfrac{E_{\gamma'}}{c}$.
+    \item $\theta$: Ángulo de dispersión del fotón respecto al eje de incidencia original.
+    \item $E_{e,\text{tot}} = E_e + m_e c^2$: Energía relativista total del electrón tras la colisión.
+    \item $E_e$: Energía cinética impartida al electrón de retroceso.
+    \item $\vec{p}_e'$: Vector momento del electrón tras la colisión.
+\end{itemize}
+
+\section{Deducción Relativista Paso a Paso}
+
+\subsection{Paso 1: Conservación de la Energía Total}
+La energía total del sistema antes de la interacción debe ser idéntica a la energía total posterior:
+\begin{equation}
+E_\gamma + m_e c^2 = E_{\gamma'} + E_{e,\text{tot}}
+\label{eq:e_cons}
+\end{equation}
+Despejando la energía total del electrón:
+\begin{equation}
+E_{e,\text{tot}} = (E_\gamma - E_{\gamma'}) + m_e c^2
+\label{eq:e_tot_despejada}
+\end{equation}
+Como la energía cinética del electrón $E_e$ se define como la energía total menos la energía en reposo ($E_e = E_{e,\text{tot}} - m_e c^2$), resulta de inmediato:
+\begin{equation}
+E_e = E_\gamma - E_{\gamma'}
+\label{eq:ee_def}
+\end{equation}
+
+\subsection{Paso 2: Conservación del Momento Lineal}
+El momento lineal total se conserva vectorialmente:
+\begin{equation}
+\vec{p}_\gamma = \vec{p}_{\gamma'} + \vec{p}_e' \implies \vec{p}_e' = \vec{p}_\gamma - \vec{p}_{\gamma'}
+\end{equation}
+Para eliminar la dependencia vectorial, realizamos el producto escalar de $\vec{p}_e'$ consigo mismo:
+\begin{align}
+|\vec{p}_e'|^2 &= (\vec{p}_\gamma - \vec{p}_{\gamma'}) \cdot (\vec{p}_\gamma - \vec{p}_{\gamma'}) \nonumber \\
+&= |\vec{p}_\gamma|^2 + |\vec{p}_{\gamma'}|^2 - 2 (\vec{p}_\gamma \cdot \vec{p}_{\gamma'}) \nonumber \\
+&= p_\gamma^2 + p_{\gamma'}^2 - 2 p_\gamma p_{\gamma'} \cos\theta
+\end{align}
+Multiplicamos toda la expresión por $c^2$:
+\begin{equation}
+(p_e' c)^2 = (p_\gamma c)^2 + (p_{\gamma'} c)^2 - 2 (p_\gamma c)(p_{\gamma'} c) \cos\theta
+\end{equation}
+Sustituyendo las relaciones cuánticas del fotón ($p_\gamma c = E_\gamma$ y $p_{\gamma'} c = E_{\gamma'}$):
+\begin{equation}
+(p_e' c)^2 = E_\gamma^2 + E_{\gamma'}^2 - 2 E_\gamma E_{\gamma'} \cos\theta \quad \text{--- [Ecuación A]}
+\label{eq:eqA}
+\end{equation}
+
+\subsection{Paso 3: Relación Invariante Relativista para el Electrón}
+La relación relativista fundamental que vincula energía total, momento y masa en reposo de cualquier partícula con masa es:
+\begin{equation}
+E_{e,\text{tot}}^2 = (p_e' c)^2 + (m_e c^2)^2 \implies (p_e' c)^2 = E_{e,\text{tot}}^2 - (m_e c^2)^2 \quad \text{--- [Ecuación B]}
+\label{eq:eqB}
+\end{equation}
+
+\subsection{Paso 4: Igualación y Despeje Algebraico Detallado de $E_{\gamma'}(\theta)$}
+Igualamos el miembro derecho de la [Ecuación B] con la [Ecuación A]:
+\begin{equation}
+E_{e,\text{tot}}^2 - (m_e c^2)^2 = E_\gamma^2 + E_{\gamma'}^2 - 2 E_\gamma E_{\gamma'} \cos\theta
+\end{equation}
+Sustituimos $E_{e,\text{tot}} = (E_\gamma - E_{\gamma'}) + m_e c^2$ de la Ecuación \eqref{eq:e_tot_despejada}:
+\begin{equation}
+\left[(E_\gamma - E_{\gamma'}) + m_e c^2\right]^2 - (m_e c^2)^2 = E_\gamma^2 + E_{\gamma'}^2 - 2 E_\gamma E_{\gamma'} \cos\theta
+\end{equation}
+Desarrollamos el binomio cuadrático tratando a $(E_\gamma - E_{\gamma'})$ como primer término y a $(m_e c^2)$ como segundo término:
+\begin{equation}
+(E_\gamma - E_{\gamma'})^2 + 2(E_\gamma - E_{\gamma'})(m_e c^2) + (m_e c^2)^2 - (m_e c^2)^2 = E_\gamma^2 + E_{\gamma'}^2 - 2 E_\gamma E_{\gamma'} \cos\theta
+\end{equation}
+Cancelamos los términos idénticos $(m_e c^2)^2 - (m_e c^2)^2 = 0$:
+\begin{equation}
+(E_\gamma - E_{\gamma'})^2 + 2(E_\gamma - E_{\gamma'})(m_e c^2) = E_\gamma^2 + E_{\gamma'}^2 - 2 E_\gamma E_{\gamma'} \cos\theta
+\end{equation}
+Desarrollamos el cuadrado de la resta $(E_\gamma - E_{\gamma'})^2 = E_\gamma^2 - 2 E_\gamma E_{\gamma'} + E_{\gamma'}^2$:
+\begin{equation}
+E_\gamma^2 - 2 E_\gamma E_{\gamma'} + E_{\gamma'}^2 + 2(E_\gamma - E_{\gamma'})(m_e c^2) = E_\gamma^2 + E_{\gamma'}^2 - 2 E_\gamma E_{\gamma'} \cos\theta
+\end{equation}
+Restamos $E_\gamma^2 + E_{\gamma'}^2$ en ambos lados de la igualdad:
+\begin{equation}
+-2 E_\gamma E_{\gamma'} + 2(E_\gamma - E_{\gamma'})(m_e c^2) = -2 E_\gamma E_{\gamma'} \cos\theta
+\end{equation}
+Dividimos todos los términos por 2:
+\begin{equation}
+-E_\gamma E_{\gamma'} + (E_\gamma - E_{\gamma'})(m_e c^2) = -E_\gamma E_{\gamma'} \cos\theta
+\end{equation}
+Sumamos $E_\gamma E_{\gamma'}$ a ambos miembros:
+\begin{equation}
+(E_\gamma - E_{\gamma'})(m_e c^2) = E_\gamma E_{\gamma'} - E_\gamma E_{\gamma'} \cos\theta
+\end{equation}
+Factorizamos el término común $E_\gamma E_{\gamma'}$ en el miembro derecho:
+\begin{equation}
+(E_\gamma - E_{\gamma'})(m_e c^2) = E_\gamma E_{\gamma'} (1 - \cos\theta)
+\end{equation}
+Dividimos ambos miembros por $E_\gamma E_{\gamma'} (m_e c^2)$:
+\begin{equation}
+\frac{E_\gamma - E_{\gamma'}}{E_\gamma E_{\gamma'}} = \frac{1 - \cos\theta}{m_e c^2}
+\end{equation}
+Descomponemos la fracción en dos términos:
+\begin{equation}
+\frac{E_\gamma}{E_\gamma E_{\gamma'}} - \frac{E_{\gamma'}}{E_\gamma E_{\gamma'}} = \frac{1 - \cos\theta}{m_e c^2} \implies \frac{1}{E_{\gamma'}} - \frac{1}{E_\gamma} = \frac{1 - \cos\theta}{m_e c^2}
+\end{equation}
+Definiendo $E_0 \equiv m_e c^2 \approx \SI{511}{\kilo\electronvolt}$, despejamos $\dfrac{1}{E_{\gamma'}}$:
+\begin{equation}
+\frac{1}{E_{\gamma'}} = \frac{1}{E_\gamma} + \frac{1 - \cos\theta}{E_0} = \frac{E_0 + E_\gamma(1 - \cos\theta)}{E_\gamma E_0}
+\end{equation}
+Invirtiendo ambos miembros:
+\begin{equation}
+E_{\gamma'}(\theta) = \frac{E_\gamma E_0}{E_0 + E_\gamma(1 - \cos\theta)}
+\end{equation}
+Dividiendo numerador y denominador por $E_0$:
+\begin{equation}
+\boxed{E_{\gamma'}(\theta) = \frac{E_\gamma}{1 + \dfrac{E_\gamma}{E_0}(1 - \cos\theta)} = \frac{E_\gamma}{1 + \alpha(1 - \cos\theta)}}
+\label{eq:foton_despejado}
+\end{equation}
+donde se define el parámetro adimensional:
+\begin{equation}
+\alpha \equiv \frac{E_\gamma}{E_0} = \frac{E_\gamma}{m_e c^2}
+\end{equation}
+
+\subsection{Paso 5: Despeje de la Energía Cinética del Electrón $E_e(\theta)$}
+Partiendo de $E_e = E_\gamma - E_{\gamma'}$ y sustituyendo \eqref{eq:foton_despejado}:
+\begin{align}
+E_e(\theta) &= E_\gamma - \frac{E_\gamma}{1 + \dfrac{E_\gamma}{E_0}(1 - \cos\theta)} \nonumber \\
+&= E_\gamma \left[ 1 - \frac{1}{1 + \dfrac{E_\gamma}{E_0}(1 - \cos\theta)} \right] \nonumber \\
+&= E_\gamma \left[ \frac{1 + \dfrac{E_\gamma}{E_0}(1 - \cos\theta) - 1}{1 + \dfrac{E_\gamma}{E_0}(1 - \cos\theta)} \right] \nonumber \\
+&= E_\gamma \left[ \frac{\dfrac{E_\gamma}{E_0}(1 - \cos\theta)}{1 + \dfrac{E_\gamma}{E_0}(1 - \cos\theta)} \right]
+\end{align}
+Multiplicando numerador y denominador por $E_0$ o expresando en términos de $\alpha$:
+\begin{equation}
+\boxed{E_e(\theta) = \frac{E_\gamma^2(1 - \cos\theta)}{E_0 + E_\gamma(1 - \cos\theta)} = E_\gamma \left[ \frac{\alpha(1 - \cos\theta)}{1 + \alpha(1 - \cos\theta)} \right]}
+\label{eq:electron_despejado}
+\end{equation}
+
+\subsection{Paso 6: Demostración Matemática de Extremos (Derivadas)}
+Para determinar de manera analítica en qué ángulo $\theta$ el fotón tiene mínima energía y el electrón máxima energía cinética, derivamos respecto a $\theta$ en el intervalo físico $[0, \pi]$ ($0^\circ$ a $180^\circ$):
+
+\begin{enumerate}
+    \item \textbf{Derivada de la energía del fotón $E_{\gamma'}(\theta)$:}
+    \begin{equation}
+    \frac{d E_{\gamma'}}{d\theta} = \frac{d}{d\theta}\left( \frac{E_\gamma}{1 + \alpha(1 - \cos\theta)} \right) = - \frac{E_\gamma \cdot \frac{d}{d\theta}\left(1 + \alpha - \alpha\cos\theta\right)}{[1 + \alpha(1 - \cos\theta)]^2} = - \frac{E_\gamma \alpha \sin\theta}{[1 + \alpha(1 - \cos\theta)]^2}
+    \end{equation}
+    Dado que $E_\gamma > 0$, $\alpha > 0$, el denominador al cuadrado es estrictamente positivo, y $\sin\theta > 0$ para todo $\theta \in (0, 180^\circ)$:
+    \begin{equation}
+    \frac{d E_{\gamma'}}{d\theta} < 0 \quad \forall \theta \in (0, 180^\circ)
+    \end{equation}
+    Esto demuestra formalmente que $E_{\gamma'}(\theta)$ es una \textbf{función estrictamente decreciente} en todo el dominio. Por lo tanto:
+    \begin{itemize}
+        \item Su máximo absoluto ocurre en el extremo izquierdo: $\theta = 0^\circ \implies E_{\gamma',\max} = E_\gamma$.
+        \item Su \textbf{mínimo absoluto} ocurre en el extremo derecho: $\mathbf{\theta = 180^\circ}$ (retrodispersión).
+    \end{itemize}
+
+    \item \textbf{Derivada de la energía del electrón $E_e(\theta)$:}
+    \begin{equation}
+    \frac{d E_e}{d\theta} = \frac{d}{d\theta}(E_\gamma - E_{\gamma'}) = - \frac{d E_{\gamma'}}{d\theta} = + \frac{E_\gamma \alpha \sin\theta}{[1 + \alpha(1 - \cos\theta)]^2} > 0 \quad \forall \theta \in (0, 180^\circ)
+    \end{equation}
+    Esto demuestra formalmente que $E_e(\theta)$ es una \textbf{función estrictamente creciente} en todo el dominio. Por lo tanto:
+    \begin{itemize}
+        \item Su mínimo absoluto ocurre en el extremo izquierdo: $\theta = 0^\circ \implies E_{e,\min} = 0$.
+        \item Su \textbf{máximo absoluto} ocurre en el extremo derecho: $\mathbf{\theta = 180^\circ}$ (retrodispersión).
+    \end{itemize}
+\end{enumerate}
+
+\newpage
+\section{Fórmulas Utilizadas para la Resolución de las Consignas}
+
+A continuación se detalla de forma clara y directa el conjunto de fórmulas definitivas empleadas para resolver cada ítem:
+
+\begin{tcolorbox}[colback=blue!5!white,colframe=blue!75!black,title=\textbf{CUADRO SINÓPTICO DE FÓRMULAS UTILIZADAS}]
+\begin{enumerate}
+    \item \textbf{Energía del Electrón en Reposo:}
+    \begin{equation}
+    E_0 = m_e c^2 = \SI{511}{\kilo\electronvolt}
+    \end{equation}
+
+    \item \textbf{Parámetro Adimensional de Energía:}
+    \begin{equation}
+    \alpha \equiv \frac{E_\gamma}{E_0} = \frac{E_\gamma}{\SI{511}{\kilo\electronvolt}}
+    \end{equation}
+
+    \item \textbf{Consigna (a) — Fotón Dispersado en función de $\theta$:}
+    \begin{equation}
+    E_{\gamma'}(\theta) = \frac{E_\gamma}{1 + \dfrac{E_\gamma}{E_0}(1 - \cos\theta)} = \frac{E_\gamma}{1 + \alpha(1 - \cos\theta)}
+    \end{equation}
+
+    \item \textbf{Consigna (b) — Electrón de Retroceso en función de $\theta$:}
+    \begin{equation}
+    E_e(\theta) = E_\gamma - E_{\gamma'}(\theta) = \frac{E_\gamma^2(1 - \cos\theta)}{E_0 + E_\gamma(1 - \cos\theta)} = E_\gamma \left[\frac{\alpha(1 - \cos\theta)}{1 + \alpha(1 - \cos\theta)}\right]
+    \end{equation}
+
+    \item \textbf{Consigna (c) — Caso Particular de Retrodispersión ($\theta = 180^\circ$):}
+    Como $\cos(180^\circ) = -1 \implies (1 - \cos 180^\circ) = 2$:
+    \begin{align}
+    E_{\gamma'}(180^\circ) &= \frac{E_\gamma}{1 + \dfrac{2 E_\gamma}{E_0}} = \frac{E_\gamma}{1 + 2\alpha} \\[0.2cm]
+    E_e(180^\circ) &= \frac{2 E_\gamma^2}{E_0 + 2 E_\gamma} = E_\gamma \left[\frac{2\alpha}{1 + 2\alpha}\right]
+    \end{align}
+
+    \item \textbf{Consigna (d) — Condición de Extremos (Mínimo de $E_{\gamma'}$ y Máximo de $E_e$):}
+    \begin{equation}
+    \theta_{\text{mín fotón}} = \theta_{\text{máx electrón}} = 180^\circ \quad (\pi\text{ rad})
+    \end{equation}
+
+    \item \textbf{Consigna (e) — Continuo Compton y Borde Compton ($E_C$):}
+    \begin{align}
+    \text{Continuo Compton (intervalo)} &: \left[0 \,,\, E_e(180^\circ)\right] = \left[0 \,,\, \frac{2 E_\gamma^2}{E_0 + 2 E_\gamma}\right] \\[0.2cm]
+    \text{Borde Compton } (E_C) &: E_C = E_e(180^\circ) = \frac{2 E_\gamma^2}{E_0 + 2 E_\gamma}
+    \end{align}
+\end{enumerate}
+\end{tcolorbox}
+
+\end{document}
+
